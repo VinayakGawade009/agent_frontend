@@ -11,11 +11,20 @@ function App() {
   return (
     <AgentProvider>
       <Layout>
-        <InputSection />
-        <RunSummary />
-        <ScoreBreakdown />
-        <FixesTable />
-        <Timeline />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left Column: Control Panel (3 cols) */}
+          <div className="lg:col-span-4 space-y-6">
+            <InputSection />
+            <RunSummary />
+            <ScoreBreakdown />
+          </div>
+
+          {/* Right Column: Monitoring Workspace (9 cols) */}
+          <div className="lg:col-span-8 space-y-6">
+            <Timeline />
+            <FixesTable />
+          </div>
+        </div>
       </Layout>
     </AgentProvider>
   );

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Agent Dashboard Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0b1120",
+                        "card-dark": "rgba(30, 41, 59, 0.6)",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow-green {
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+        }
+        .neon-glow-red {
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 15px rgba(19, 91, 236, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display selection:bg-primary/30">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 glass-panel border-b border-white/10 px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">auto_awesome</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
+                    DevAI <span class="text-primary">SaaS</span>
+</h1>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-slate-400 hover:text-white transition-colors" href="#">Projects</a>
+<a class="text-sm font-medium text-white transition-colors" href="#">Deployments</a>
+<a class="text-sm font-medium text-slate-400 hover:text-white transition-colors" href="#">Team</a>
+<a class="text-sm font-medium text-slate-400 hover:text-white transition-colors" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="bg-slate-800/50 border-white/5 rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-1 focus:ring-primary focus:border-primary w-64 text-white" placeholder="Search operations..." type="text"/>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 neon-glow-primary">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Agent
+            </button>
+<div class="size-9 rounded-full bg-slate-700 border border-white/10 bg-cover" data-alt="User profile avatar circle" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAv-zsVaQDSs3AsH6yz7vC5_glgB9hHkHI19_rICx-m6Wn_EDLfXhb7d0IL6tECVxwkaeRxNg_sqjhjSZCs8MqBfxbUoSqQqajU3QH4oRWXT9WjRAINaZa0rvsr-vhzaShIKSlOFobxBWGIv_NOONxrz5hrM-KHAobYXzFQr2zNE_CF6954P-Mn13jxuyoIeSS7uj_sabTARcoLPtUr8nfuRRhfgcJYJdIDL85eSPFCq4TNk9vaPUHWT81yWh2u7jGAzKiFJjsDKkxa')"></div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto p-6 md:p-8">
+<!-- Page Header -->
+<div class="mb-8">
+<h2 class="text-3xl font-black text-white tracking-tight mb-2">Dashboard Overview</h2>
+<p class="text-slate-400">Automated repository maintenance and CI/CD optimization active.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Controls & Metrics -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Input Configuration Card -->
+<div class="glass-panel p-6 rounded-xl">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">settings_input_component</span>
+<h3 class="text-lg font-bold text-white">Input Configuration</h3>
+</div>
+<div class="space-y-4">
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Repository URL</label>
+<input class="w-full bg-slate-900/50 border-white/10 rounded-lg py-2.5 px-3 text-sm text-slate-200" type="text" value="https://github.com/vortex-labs/core-engine"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Team Name</label>
+<select class="w-full bg-slate-900/50 border-white/10 rounded-lg py-2 px-3 text-sm text-slate-200 focus:ring-primary">
+<option>Vortex Alpha</option>
+<option>Omega Fleet</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Leader</label>
+<div class="flex items-center gap-2 bg-slate-900/50 border border-white/10 rounded-lg py-2 px-3">
+<div class="size-5 rounded-full bg-primary/20 flex items-center justify-center text-[10px] text-primary">JD</div>
+<span class="text-sm">J. Doe</span>
+</div>
+</div>
+</div>
+<button class="w-full py-3 bg-gradient-to-r from-primary to-[#3b82f6] text-white rounded-lg font-bold text-sm uppercase tracking-widest hover:brightness-110 transition-all flex items-center justify-center gap-2 neon-glow-primary">
+<span class="material-symbols-outlined text-lg">play_arrow</span>
+                            Run Agent
+                        </button>
+</div>
+</div>
+<!-- Run Summary Card -->
+<div class="glass-panel p-6 rounded-xl">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">insights</span>
+<h3 class="text-lg font-bold text-white">Run Summary</h3>
+</div>
+<span class="px-2 py-1 rounded bg-green-500/10 text-green-500 text-[10px] font-bold uppercase tracking-tight border border-green-500/20">Active</span>
+</div>
+<div class="space-y-5">
+<div class="flex justify-between items-end border-b border-white/5 pb-3">
+<span class="text-slate-400 text-sm">Execution Time</span>
+<span class="text-white font-mono font-medium">04m 12s</span>
+</div>
+<div class="flex justify-between items-end border-b border-white/5 pb-3">
+<span class="text-slate-400 text-sm">Total Failures</span>
+<span class="text-red-500 font-mono font-bold text-lg">12</span>
+</div>
+<div class="flex justify-between items-end border-b border-white/5 pb-3">
+<span class="text-slate-400 text-sm">Automated Fixes</span>
+<span class="text-green-500 font-mono font-bold text-lg">08</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-slate-400 text-sm">Agent Status</span>
+<div class="flex items-center gap-2 text-primary">
+<span class="text-sm font-bold uppercase tracking-widest animate-pulse">Scanning</span>
+<div class="size-2 bg-primary rounded-full animate-ping"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Score Breakdown Card -->
+<div class="glass-panel p-6 rounded-xl">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">speed</span>
+<h3 class="text-lg font-bold text-white">Score Breakdown</h3>
+</div>
+<div class="flex flex-col items-center justify-center mb-8 relative">
+<div class="relative flex items-center justify-center">
+<svg class="size-48 transform -rotate-90">
+<circle class="text-slate-800" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.9" stroke-dashoffset="55" stroke-width="12" style="stroke-linecap: round;"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-4xl font-black text-white tracking-tighter">95</span>
+<span class="text-xs font-bold text-slate-500 tracking-widest uppercase">/ 110 Total</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 text-center">
+<div class="p-3 rounded-lg bg-slate-900/40 border border-white/5">
+<p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Base</p>
+<p class="text-white font-bold">80</p>
+</div>
+<div class="p-3 rounded-lg bg-primary/10 border border-primary/20">
+<p class="text-[10px] font-bold text-primary uppercase mb-1">Bonus</p>
+<p class="text-primary font-bold">+15</p>
+</div>
+<div class="p-3 rounded-lg bg-red-500/5 border border-red-500/10">
+<p class="text-[10px] font-bold text-red-500/80 uppercase mb-1">Penalty</p>
+<p class="text-red-500 font-bold">-0</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Timeline & Table -->
+<div class="lg:col-span-8 space-y-6">
+<!-- CI/CD Timeline -->
+<div class="glass-panel p-6 rounded-xl overflow-hidden">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary">timeline</span>
+<h3 class="text-lg font-bold text-white">CI/CD Timeline</h3>
+</div>
+<div class="relative pl-8 space-y-8 before:content-[''] before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-800">
+<div class="relative">
+<div class="absolute -left-8 top-1 size-6 rounded-full bg-slate-900 border-2 border-green-500 flex items-center justify-center neon-glow-green z-10">
+<span class="material-symbols-outlined text-green-500 text-xs font-bold">check</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-bold text-white">Cloning Repository</h4>
+<p class="text-xs text-slate-400">Successfully synced vortex-labs/core-engine</p>
+</div>
+<span class="text-[10px] font-mono text-slate-500">14:02:10</span>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -left-8 top-1 size-6 rounded-full bg-slate-900 border-2 border-green-500 flex items-center justify-center neon-glow-green z-10">
+<span class="material-symbols-outlined text-green-500 text-xs font-bold">check</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-bold text-white">Dependency Mapping</h4>
+<p class="text-xs text-slate-400">Graph analysis complete. 42 modules identified.</p>
+</div>
+<span class="text-[10px] font-mono text-slate-500">14:04:45</span>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -left-8 top-1 size-6 rounded-full bg-primary border-2 border-primary flex items-center justify-center neon-glow-primary z-10 animate-pulse">
+<div class="size-2 bg-white rounded-full"></div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-bold text-primary">AI Pattern Analysis</h4>
+<p class="text-xs text-slate-400">Scanning for potential memory leaks and race conditions...</p>
+</div>
+<span class="text-[10px] font-mono text-primary font-bold">IN PROGRESS</span>
+</div>
+</div>
+<div class="relative opacity-40">
+<div class="absolute -left-8 top-1 size-6 rounded-full bg-slate-800 border-2 border-slate-700 flex items-center justify-center z-10">
+<div class="size-1.5 bg-slate-600 rounded-full"></div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-bold text-slate-300">Applying Automated Fixes</h4>
+<p class="text-xs text-slate-500">Pending analysis completion</p>
+</div>
+<span class="text-[10px] font-mono text-slate-600">--:--:--</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Fixes Applied Table -->
+<div class="glass-panel rounded-xl overflow-hidden">
+<div class="p-6 border-b border-white/5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">build</span>
+<h3 class="text-lg font-bold text-white">Fixes Applied</h3>
+</div>
+<button class="text-primary text-xs font-bold hover:underline flex items-center gap-1">
+                            Download Log
+                            <span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-white/5">
+<tr>
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">File</th>
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Bug Type</th>
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Line</th>
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Commit</th>
+<th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-slate-500">description</span>
+<span class="text-sm font-mono text-slate-200">auth.service.ts</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 text-[10px] font-bold uppercase border border-red-500/20">Null Pointer</span>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-400">42</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 font-mono text-xs text-slate-500">
+<span class="material-symbols-outlined text-xs">commit</span>
+                                            82f1b0a
+                                        </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-green-500">
+<div class="size-1.5 rounded-full bg-green-500 neon-glow-green"></div>
+<span class="text-xs font-bold">Fixed</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-slate-500">description</span>
+<span class="text-sm font-mono text-slate-200">api/handler.py</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-400 text-[10px] font-bold uppercase border border-orange-500/20">Type Error</span>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-400">128</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 font-mono text-xs text-slate-500">
+<span class="material-symbols-outlined text-xs">commit</span>
+                                            c92d3f1
+                                        </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-green-500">
+<div class="size-1.5 rounded-full bg-green-500 neon-glow-green"></div>
+<span class="text-xs font-bold">Fixed</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-slate-500">description</span>
+<span class="text-sm font-mono text-slate-200">db/model.ts</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 text-[10px] font-bold uppercase border border-purple-500/20">Memory Leak</span>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-400">24</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 font-mono text-xs text-slate-500">
+<span class="material-symbols-outlined text-xs">commit</span>
+                                            e02a11b
+                                        </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-primary">
+<div class="size-1.5 rounded-full bg-primary animate-pulse neon-glow-primary"></div>
+<span class="text-xs font-bold">Reviewing</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm text-slate-500">description</span>
+<span class="text-sm font-mono text-slate-200">ui/button.tsx</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 text-[10px] font-bold uppercase border border-blue-500/20">A11y Issue</span>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-400">12</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 font-mono text-xs text-slate-500">
+<span class="material-symbols-outlined text-xs">commit</span>
+                                            ff3290d
+                                        </div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-green-500">
+<div class="size-1.5 rounded-full bg-green-500 neon-glow-green"></div>
+<span class="text-xs font-bold">Fixed</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-white/5 border-t border-white/5 flex justify-center">
+<button class="text-xs font-bold text-slate-500 hover:text-white transition-colors">View All 42 Fixes</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Meta -->
+<footer class="mt-12 p-8 border-t border-white/5 text-center">
+<p class="text-xs text-slate-600 font-mono">Agent ID: devai-v2.1-prod-0092 | Last update: 14:08:42 UTC</p>
+</footer>
+</body></html>

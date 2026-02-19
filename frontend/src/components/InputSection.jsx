@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAgent } from '../context/AgentContext';
-import { Play, Loader2, Github, Users, User } from 'lucide-react';
+import { Settings, Play, Loader2 } from 'lucide-react';
 import clsx from 'clsx';
 
 const InputSection = () => {
@@ -19,78 +19,77 @@ const InputSection = () => {
     };
 
     return (
-        <div className="glass-card mb-8 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-            <h2 className="flex items-center gap-2 text-xl font-semibold mb-6 text-indigo-300">
-                <span className="text-2xl">1.</span> Input Configuration
-            </h2>
+        <div className="glass-panel p-6 rounded-xl animate-entry" style={{ animationDelay: '0.1s' }}>
+            <div className="flex items-center gap-2 mb-6">
+                <Settings className="w-5 h-5 text-primary" />
+                <h3 className="text-lg font-bold text-white">Input Configuration</h3>
+            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                <div className="space-y-2">
-                    <label className="block text-sm font-medium text-slate-400">GitHub Repository URL</label>
-                    <div className="relative">
-                        <Github className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-                        <input
-                            type="text"
-                            className="input-field pl-10"
-                            placeholder="https://github.com/..."
-                            value={repoUrl}
-                            onChange={(e) => setRepoUrl(e.target.value)}
-                            disabled={isRunning || runComplete}
-                        />
-                    </div>
+            <div className="space-y-4">
+                <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Repository URL</label>
+                    <input
+                        type="text"
+                        className="input-field"
+                        placeholder="https://github.com/vortex-labs/core-engine"
+                        value={repoUrl}
+                        onChange={(e) => setRepoUrl(e.target.value)}
+                        disabled={isRunning || runComplete}
+                    />
                 </div>
 
-                <div className="space-y-2">
-                    <label className="block text-sm font-medium text-slate-400">Team Name</label>
-                    <div className="relative">
-                        <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-                        <input
-                            type="text"
-                            className="input-field pl-10"
-                            placeholder="e.g., RIFT ORGANISERS"
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                        <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Team Name</label>
+                        <select
+                            className="w-full bg-slate-900/50 border border-white/10 rounded-lg py-2 px-3 text-sm text-slate-200 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-colors appearance-none"
                             value={teamName}
                             onChange={(e) => setTeamName(e.target.value)}
                             disabled={isRunning || runComplete}
-                        />
+                        >
+                            <option value="">Select Team</option>
+                            <option value="Vortex Alpha">Vortex Alpha</option>
+                            <option value="Omega Fleet">Omega Fleet</option>
+                            <option value="RIFT Organisers">RIFT Organisers</option>
+                        </select>
+                    </div>
+                    <div className="space-y-1.5">
+                        <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Leader</label>
+                        <div className="flex items-center gap-2 bg-slate-900/50 border border-white/10 rounded-lg py-2 px-3">
+                            <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center text-[10px] text-primary font-bold">
+                                {leaderName ? leaderName.charAt(0).toUpperCase() : 'JD'}
+                            </div>
+                            <input
+                                type="text"
+                                className="bg-transparent border-none p-0 text-sm text-slate-200 focus:ring-0 w-full placeholder-slate-500"
+                                placeholder="J. Doe"
+                                value={leaderName}
+                                onChange={(e) => setLeaderName(e.target.value)}
+                                disabled={isRunning || runComplete}
+                            />
+                        </div>
                     </div>
                 </div>
 
-                <div className="space-y-2">
-                    <label className="block text-sm font-medium text-slate-400">Team Leader Name</label>
-                    <div className="relative">
-                        <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-                        <input
-                            type="text"
-                            className="input-field pl-10"
-                            placeholder="e.g., Saiyam Kumar"
-                            value={leaderName}
-                            onChange={(e) => setLeaderName(e.target.value)}
-                            disabled={isRunning || runComplete}
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <div className="flex justify-end">
                 <button
                     onClick={handleRun}
                     disabled={isRunning || !repoUrl || !teamName || !leaderName}
                     className={clsx(
-                        "btn-primary w-full md:w-auto min-w-[160px] justify-center",
-                        isRunning && "bg-slate-700 cursor-wait opacity-80"
+                        "w-full py-3 bg-gradient-to-r from-primary to-[#3b82f6] text-white rounded-lg font-bold text-sm uppercase tracking-widest hover:brightness-110 transition-all flex items-center justify-center gap-2 neon-glow-primary shadow-lg mt-2",
+                        isRunning && "opacity-80 cursor-wait"
                     )}
                 >
                     {isRunning ? (
                         <>
                             <Loader2 className="w-5 h-5 animate-spin" />
-                            Running Agent...
+                            <span>PROCESSING...</span>
                         </>
                     ) : runComplete ? (
-                        "Analysis Complete"
+                        <span>ANALYSIS COMPLETE</span>
                     ) : (
                         <>
                             <Play className="w-5 h-5 fill-current" />
-                            Analyze Repository
+                            <span>RUN AGENT</span>
                         </>
                     )}
                 </button>
